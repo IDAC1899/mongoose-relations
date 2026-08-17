@@ -68,7 +68,7 @@ const createSubtask = async () => {
 
 const findSubtask = async () => {
   const todoId = '6a836f3853cae3743afb343a';
-  const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
+  const subtaskId = '6a83709b63d8cb89e2e82670';
 
   const todo = await Todo.findById(todoId);
   const subtask = todo.subtasks.id(subtaskId);
@@ -80,7 +80,7 @@ const findSubtask = async () => {
 
 const updateSubtask = async () => {
   const todoId = '6a836f3853cae3743afb343a';
-  const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
+  const subtaskId = '6a83709b63d8cb89e2e82670';
 
   const todo = await Todo.findById(todoId);
   const subtask = todo.subtasks.id(subtaskId);
@@ -95,7 +95,7 @@ const updateSubtask = async () => {
 
 const removeSubtask = async () => {
   const todoId = '6a836f3853cae3743afb343a';
-  const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
+  const subtaskId = '6a83709b63d8cb89e2e82670';
 
   const todo = await Todo.findById(todoId);
   todo.subtasks.pull(subtaskId);
@@ -150,6 +150,6 @@ const assignTodo = async () => {
 
 const runQueries = async () => {
   console.log('Queries running.');
-  await createSubtask();
- 
+  await findSubtask();
+
 };
