@@ -153,12 +153,12 @@ const runQueries = async () => {
 
   // Uncomment ONE at a time as you work through the lessons.
   // await createTodo();
-  await createSubtask();
+  // await createSubtask();
   // await findSubtask();
   // await updateSubtask();
   // await removeSubtask();
   // await findParentAndRemoveSubtask();
-  // await createUser();
+  await createUser();
   // await assignTodo();
   // await findTodos();
 };
