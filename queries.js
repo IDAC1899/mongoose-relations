@@ -135,7 +135,7 @@ const createUser = async () => {
 
 const assignTodo = async () => {
   const todoId = '6a836f3853cae3743afb343a';
-  const userId = 'PASTE_A_REAL_USER_ID_HERE';
+  const userId = '6a8373615cf0ade3a34b3fbb';
 
   const updatedTodo = await Todo.findByIdAndUpdate(
     todoId,
@@ -158,7 +158,7 @@ const runQueries = async () => {
   // await updateSubtask();
   // await removeSubtask();
   // await findParentAndRemoveSubtask();
-  await createUser();
-  // await assignTodo();
+  // await createUser();
+  await assignTodo();
   // await findTodos();
 };
