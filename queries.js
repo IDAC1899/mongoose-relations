@@ -48,8 +48,8 @@ const findTodos = async () => {
 // --- Embedding ---
 
 const createSubtask = async () => {
-  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
-
+  // Look up the todo by id, assign the returned object to `todo`
+  const todoId = '6a836f3853cae3743afb343a';
   const todo = await Todo.findById(todoId);
 
   const subtaskData = {
@@ -57,8 +57,9 @@ const createSubtask = async () => {
     isComplete: false,
   };
 
+  // Push the new sub-task data into the subtasks array on the todo:
   todo.subtasks.push(subtaskData);
-
+  // Save the parent document:
   await todo.save();
   console.log('Modified todo:', todo);
 };
@@ -66,7 +67,7 @@ const createSubtask = async () => {
 // --- Locating embedded subdocuments ---
 
 const findSubtask = async () => {
-  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+  const todoId = '6a836f3853cae3743afb343a';
   const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
 
   const todo = await Todo.findById(todoId);
@@ -78,7 +79,7 @@ const findSubtask = async () => {
 // --- Updating embedded subdocuments ---
 
 const updateSubtask = async () => {
-  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+  const todoId = '6a836f3853cae3743afb343a';
   const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
 
   const todo = await Todo.findById(todoId);
@@ -93,7 +94,7 @@ const updateSubtask = async () => {
 // --- Removing embedded subdocuments ---
 
 const removeSubtask = async () => {
-  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+  const todoId = '6a836f3853cae3743afb343a';
   const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
 
   const todo = await Todo.findById(todoId);
@@ -133,7 +134,7 @@ const createUser = async () => {
 };
 
 const assignTodo = async () => {
-  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+  const todoId = '6a836f3853cae3743afb343a';
   const userId = 'PASTE_A_REAL_USER_ID_HERE';
 
   const updatedTodo = await Todo.findByIdAndUpdate(
@@ -149,6 +150,6 @@ const assignTodo = async () => {
 
 const runQueries = async () => {
   console.log('Queries running.');
-  await createTodo();
+  await createSubtask();
  
 };
