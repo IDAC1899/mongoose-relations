@@ -150,6 +150,15 @@ const assignTodo = async () => {
 
 const runQueries = async () => {
   console.log('Queries running.');
-  await findSubtask();
 
+  // Uncomment ONE at a time as you work through the lessons.
+  // await createTodo();
+  // await createSubtask();
+  // await findSubtask();
+  await updateSubtask();
+  // await removeSubtask();
+  // await findParentAndRemoveSubtask();
+  // await createUser();
+  // await assignTodo();
+  // await findTodos();
 };
