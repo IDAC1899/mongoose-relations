@@ -155,8 +155,8 @@ const runQueries = async () => {
   // await createTodo();
   // await createSubtask();
   // await findSubtask();
-  await updateSubtask();
-  // await removeSubtask();
+  // await updateSubtask();
+  await removeSubtask();
   // await findParentAndRemoveSubtask();
   // await createUser();
   // await assignTodo();
