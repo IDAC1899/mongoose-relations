@@ -1,33 +1,154 @@
 /* eslint-disable no-console */
 /* eslint-disable no-use-before-define */
-/* ------------------------------- Starter Code -------------------------------*/
+
+/*------------------------------ Starter Code ------------------------------*/
 
 const dotenv = require('dotenv');
 
 dotenv.config();
+
 const mongoose = require('mongoose');
+const Todo = require('./models/todo.js');
+const User = require('./models/user.js');
 
 const connect = async () => {
-  // Connect to MongoDB using the MONGODB_URI specified in our .env file.
   await mongoose.connect(process.env.MONGODB_URI);
   console.log('Connected to MongoDB');
 
-  // Call the runQueries function, which will eventually hold functions to work
-  // with data in our db.
   await runQueries();
 
-  // Disconnect our app from MongoDB after our queries run.
   await mongoose.disconnect();
   console.log('Disconnected from MongoDB');
 
-  // Close our app, bringing us back to the command line.
   process.exit();
 };
 
-const runQueries = async () => {
-  console.log('Queries running.');
-  // The functions calls to run queries in our db will go here as we write them.
+connect();
+
+/*----------------------------- Query Functions -----------------------------*/
+
+// --- Todos ---
+
+const createTodo = async () => {
+  const todoData = {
+    text: 'Learn React',
+    isComplete: false,
+  };
+
+  const todo = await Todo.create(todoData);
+  console.log('New todo:', todo);
 };
 
-connect();
-/* ------------------------------ Query Functions -----------------------------*/
+const findTodos = async () => {
+  // .populate() replaces the assignee ObjectId with the real user document
+  const todos = await Todo.find({}).populate('assignee');
+  console.log('All todos:', todos);
+};
+
+// --- Embedding ---
+
+const createSubtask = async () => {
+  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+
+  const todo = await Todo.findById(todoId);
+
+  const subtaskData = {
+    text: 'Learn how props work',
+    isComplete: false,
+  };
+
+  todo.subtasks.push(subtaskData);
+
+  await todo.save();
+  console.log('Modified todo:', todo);
+};
+
+// --- Locating embedded subdocuments ---
+
+const findSubtask = async () => {
+  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+  const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
+
+  const todo = await Todo.findById(todoId);
+  const subtask = todo.subtasks.id(subtaskId);
+
+  console.log('Subdocument:', subtask);
+};
+
+// --- Updating embedded subdocuments ---
+
+const updateSubtask = async () => {
+  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+  const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
+
+  const todo = await Todo.findById(todoId);
+  const subtask = todo.subtasks.id(subtaskId);
+
+  subtask.isComplete = true;
+  await todo.save();
+
+  console.log('Updated document:', todo);
+};
+
+// --- Removing embedded subdocuments ---
+
+const removeSubtask = async () => {
+  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+  const subtaskId = 'PASTE_A_REAL_SUBTASK_ID_HERE';
+
+  const todo = await Todo.findById(todoId);
+  todo.subtasks.pull(subtaskId);
+  await todo.save();
+
+  console.log('Updated document:', todo);
+};
+
+// --- Finding a parent from the child ---
+
+const findParentAndRemoveSubtask = async () => {
+  const foundTodo = await Todo.findOne({
+    'subtasks.text': 'Learn how props work',
+  });
+
+  const foundSubtask = foundTodo.subtasks.find((subtask) => {
+    return subtask.text === 'Learn how props work';
+  });
+
+  foundSubtask.deleteOne();
+
+  await foundTodo.save();
+  console.log('Updated todo:', foundTodo);
+};
+
+// --- Referencing ---
+
+const createUser = async () => {
+  const userData = {
+    name: 'Alex',
+    email: 'alex@mail.com',
+  };
+
+  const user = await User.create(userData);
+  console.log('New user:', user);
+};
+
+const assignTodo = async () => {
+  const todoId = 'PASTE_A_REAL_TODO_ID_HERE';
+  const userId = 'PASTE_A_REAL_USER_ID_HERE';
+
+  const updatedTodo = await Todo.findByIdAndUpdate(
+    todoId,
+    { assignee: userId },
+    { new: true }
+  );
+
+  console.log('Updated document:', updatedTodo);
+};
+
+/*------------------------------- Run Queries -------------------------------*/
+
+const runQueries = async () => {
+  console.log('Queries running.');
+  await createTodo();
+ 
+};

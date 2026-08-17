@@ -1,24 +1,26 @@
-const dotenv = require('dotenv');
+// models/todo.js
 const mongoose = require('mongoose');
 
-dotenv.config();
-
-const connect = async () => {
-  await mongoose.connect(process.env.MONGODB_URI);
-
-  console.log('Connected to MongoDB');
-};
-
-connect();
-
-//  Schemas
-const todoSchema = new mongoose.Schema({
+// Embedded data schema.
+// Sub-documents get their own schema, but are NOT compiled into a model,
+// because they are not saved to their own collection.
+const subtaskSchema = new mongoose.Schema({
   text: String,
   isComplete: Boolean,
 });
 
-// Init the model -= needs a name & a schema
+const todoSchema = new mongoose.Schema({
+  text: String,
+  isComplete: Boolean,
+  // Embedding: an array of sub-documents that conform to subtaskSchema
+  subtasks: [subtaskSchema],
+  // Referencing: holds the ObjectId of a document in the User collection
+  assignee: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+  },
+});
+
 const Todo = mongoose.model('Todo', todoSchema);
 
-// share the model with the application
 module.exports = Todo;
