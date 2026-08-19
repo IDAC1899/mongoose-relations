@@ -41,7 +41,10 @@ app.get('/todos', async (req, res) => {
         isComplete: true,
       }).populate('assignee');
     } else {
-      allTodos = await Todo.find().populate();
+      allTodos = await Todo.find();
+      // easy get all info on the ref doc
+      // allTodos = await Todo.find().populate('assignee');
+      allTodos = await Todo.find().populate({ path: 'assignee', select: 'email' });
     }
     res.send(allTodos);
   } catch (err) {
